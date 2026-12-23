@@ -5,7 +5,7 @@ year: 2026
 journal: "Process Safety and Environmental Protection"
 doi: "10.1016/j.psep.2026.108934"
 areas: ["dispersion-research"]       # topic(s) this paper belongs to — can list several
-piFirstOrSenior: true               # Delphine is first or last author
-isMenteePaper: true                # true if a student/mentee led it
+piFirstOrSenior: false               # Delphine is first or last author
+isMenteePaper: false                # true if a student/mentee led it
 openAccess: false                    # true if there's a PMCID / it's open access
 ---

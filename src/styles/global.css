@@ -64,6 +64,11 @@
   .prose-content a:hover {
     @apply text-primary-800 decoration-primary-500;
   }
+  /* An inline Markdown image (![alt](...)) in a bio/write-up body, sized and
+     styled like the figures elsewhere on the site instead of its native size. */
+  .prose-content img {
+    @apply mx-auto block w-full max-w-md rounded-xl border border-slate-200 object-cover shadow-sm;
+  }
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-primary-500;

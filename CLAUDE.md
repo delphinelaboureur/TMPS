@@ -7,6 +7,19 @@ watch the site update at http://localhost:4321 as you go.
 
 > Tip: after each step, ask Claude to run `npm run build` to confirm the site still compiles.
 
+> **Lab members:** to update your profile or add a publication or photo in the browser, use the
+> shorter **[CONTRIBUTING.md](./CONTRIBUTING.md)** instead. You don't need Claude for that.
+
+---
+
+## How changes reach the live site
+
+The live site is built from `main` in `delphinelaboureur/TMPS`; every push there redeploys it.
+**Don't push to that `main` directly.** Work on a branch and open a pull request for Delphine to
+approve. Each pull request is built automatically (`.github/workflows/check.yml`). Group related
+edits into one pull request, and keep code changes under about 200–300 lines so they're easy to
+review.
+
 ---
 
 ## How this site is structured (so Claude gets it right)
@@ -17,9 +30,8 @@ watch the site update at http://localhost:4321 as you go.
   `src/data/site.ts`. **Contact details** (address, email, phone, map, social links) are a single
   Markdown entry, `src/content/contact/contact.md`.
 - **Research topics** are one Markdown file per topic in `src/content/research/` (`title` +
-  `blurb` + `order`). The filename (slug) must also appear in the `areas` enum in
-  `src/content.config.ts`, so a publication can be tagged to the topic it belongs to — the two
-  must stay in sync.
+  `blurb` + `order`). The filename (slug) is also the tag that publications use in `areas`, so a new
+  topic needs no code changes.
 - **Pages** are in `src/pages/`; **components** in `src/components/`. Most pages are data-driven, so
   you rarely edit them directly — you edit content + `site.ts`.
 
@@ -40,7 +52,9 @@ Contact page, the footer, and the Publications page's "View on Google Scholar" b
 
 Each topic is one Markdown file in `src/content/research/` — `title`, `blurb`, `order`. These
 drive the Research page, the homepage "Research areas" cards, and the Publications filter chips,
-so adding, renaming, or reordering a topic is just editing files, no code changes.
+so adding, renaming (`title`), or reordering a topic is just editing files, no code changes. Name the
+file in lowercase with hyphens, and restart `npm run dev` after adding one. If you rename or delete a
+topic's **file**, update the `areas` of any publication tagged with it, or the build will fail.
 
 `blurb` is the short, one-sentence lead-in shown on the homepage cards — keep it to one sentence.
 For a longer write-up on the Research page itself (multiple paragraphs, project descriptions,
@@ -66,14 +80,13 @@ A topic can also link out to an external page (e.g. a VKI facility page, a proje
 on the Research page.
 
 > **Prompt:** “Replace the example research topics with mine: ___, ___, ___. Create one file per
-> topic in `src/content/research/` (filename = slug, e.g. `my-topic.md`), and add the matching
-> slugs to the `areas` enum in `src/content.config.ts` so publications can be tagged to them. Keep
-> `review` and `letter` as publication-type tags.”
+> topic in `src/content/research/` (filename = slug, e.g. `my-topic.md`). Update the
+> number of topics mentioned in the intro in `src/pages/research.astro`.”
 
 ## Step 3 — People
 
 > **Prompt:** “Create `src/content/people/` entries for my lab from this roster: [paste names,
-> roles, groups (Faculty/Researchers/Staff/Students/Affiliates/Alumni), and a sentence of bio
+> roles, groups (Faculty/Project Office/PhD Students/Collaborative PhD Students/Alumni), and a sentence of bio
 > each]. Use the schema in content.config.ts. I’ll drop headshots into `src/assets/people/` named
 > to match the `headshot:` paths.” Then set the PI in `NON_MENTEE_SLUGS` in `src/lib/content.ts`.
 
@@ -86,7 +99,7 @@ headroom) so the roster looks consistent; it can do this with ImageMagick.
 Claude to sanity-check each name against the person's public presence (an easy thing to misspell on a
 roster) and to use the correct surname in the slug. Renaming a slug also means renaming the matching
 `src/assets/people/<slug>` headshot (and its `headshot:` path) — and if that surname appears in a
-publication/figure slug, rename those to match.
+publication slug, rename that to match.
 
 **Ordering.** Each group sorts by the numeric `order` field. To list a group alphabetically by
 surname instead (handy for a long Alumni list, so you never renumber when someone joins), ask Claude
@@ -98,7 +111,7 @@ Two options:
 
 - **Quick:** “Here’s my CV / Google Scholar — create `src/content/publications/*.md` for each paper
   (one file per paper, frontmatter per the schema). Tag each with my `areas`, set
-  `piFirstOrSenior`/`isMenteePaper` appropriately, and set `openAccess` where there’s a PMCID.”
+  `piFirstOrSenior` appropriately, and set `openAccess` where there’s a PMCID.”
 - **Scripted (bulk):** generate `scripts/data/cv-publications.json`
   (`[{title, authors:[{name,mentee,coFirstSenior}], journal, year, doi, pmid, pmcid}]`), set the
   PI surname via `PI_SURNAME`, then `node scripts/migrate-publications.mjs`. It’s additive — re-run
@@ -106,6 +119,9 @@ Two options:
 
 Citation counts fill in automatically once you enable the weekly Action (see SETUP.md), or ask
 Claude to add `citations:` manually.
+
+The “Mentee-led” badge isn't set per paper: it appears when the first author has a profile in
+`src/content/people/` and isn't listed in `NON_MENTEE_SLUGS` in `src/lib/content.ts`.
 
 ## Step 4b — Profile links (ORCID, LinkedIn, …)
 
@@ -148,6 +164,10 @@ profiles are the easiest to get wrong, so click through and confirm each.
 Figures render **only** if `rightsConfirmed: true` (default is `false`). Only post figures you have
 the right to (open-access/CC, or your own author-reuse rights).
 
+**This is a must-follow rule for every image on this site**, including research topic photos
+(`gallery:`). The TMPS site doesn't have the template's figures gallery yet, so nothing enforces the
+rule automatically: ask the user to confirm the rights before adding any figure.
+
 > **Prompt:** “Add a figure: image at `src/assets/figures/___.png`, from paper `<pub-slug>`, caption
 > ___, license CC-BY (or publisher-permission). Set rightsConfirmed only if I confirm I have the
 > rights.”
@@ -170,21 +190,18 @@ Drop the image itself into `src/assets/lab-life/`, named to match the `image:` p
 > **Prompt:** “Add my photos in `src/assets/lab-life/` as Lab Life entries with captions and
 > dates.” Photos get a click-to-zoom lightbox automatically.
 
-## Step 7 — Logo & hero (make it yours)
+## Step 7 — Logo
 
-The favicon in `public/` is a neutral placeholder, and `src/components/PipelineHero.astro` is an
-**example** custom hero (the original lab’s) that the homepage does *not* use by default.
+The favicon in `public/` is still the template's placeholder.
 
 > **Prompt:** “Design a simple SVG logo for my lab themed around ___, on a [color] tile; output
-> `public/favicon.svg` and regenerate `favicon.ico` + the PNG icon set.” and/or
-> “Build a custom hero illustration for my field (___) as an inline-SVG Astro component and render
-> it on the homepage.”
+> `public/favicon.svg` and regenerate `favicon.ico` + the PNG icon set.”
 
 ## Step 8 — Ship it
 
-Follow **[SETUP.md](./SETUP.md)**: push to your default branch, set **Pages → Source → GitHub
-Actions**, (optional) wire up your custom domain and the `SERPAPI_KEY` secret + `SCHOLAR_AUTHOR_ID`
-variable. After that, every push to the default branch redeploys.
+Deployment is already set up: merging a pull request into `main` redeploys the site. See
+**[SETUP.md](./SETUP.md)** for the optional extras: a custom domain, and the `SERPAPI_KEY` secret +
+`SCHOLAR_AUTHOR_ID` variable for citation counts.
 
 ---
 
@@ -234,8 +251,8 @@ Keep the PR scoped to the template change — no lab-specific content, secrets, 
 ## Conventions for Claude
 
 - Keep all frontmatter valid against `src/content.config.ts`; run `npm run build` to verify.
-- A person’s “slug” is their Markdown filename without `.md` (used in `NON_MENTEE_SLUGS` and figure
-  `paper:` references → publication slugs).
-- Don’t set `rightsConfirmed: true` on a figure unless the user confirms they hold the rights.
+- A person’s “slug” is their Markdown filename without `.md` (used in `NON_MENTEE_SLUGS`).
+- Don’t set `rightsConfirmed: true` on a figure unless the user confirms they hold the rights. The same
+  goes for adding any other image: get that confirmation first.
 - Prefer editing content + `site.ts` + `lib/content.ts` over editing the page components.
 - Match the existing code style; keep components data-driven.

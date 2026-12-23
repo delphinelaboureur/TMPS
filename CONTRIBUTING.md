@@ -121,8 +121,9 @@ openAccess: false
   profiles.
 - **`doi`**: only the part starting with `10.`, not the full link. No DOI? Replace the line with
   `url: https://...`
-- **`areas`**: one or more of `heat-exchangers-am`, `multiphase-heat-transfer`,
-  `dispersion-research`, `ionic-propulsion`. Add `review` or `letter` if it is one.
+- **`areas`**: one or more research topics, written as the topic's file name in
+  `src/content/research/` without `.md`, such as `dispersion-research`. Add `review` or `letter` if it
+  is one.
 - **`piFirstOrSenior`**: `true` if Delphine is the first or last author, otherwise `false`.
 
 ### A lab photo
@@ -145,9 +146,24 @@ The date is year-month-day.
 
 - **Research topics** are in `src/content/research/`. Keep `blurb` to one sentence, as it's shown on
   the homepage. The full text goes below the second `---`.
+- **Figures and photos:** only add images you have the right to publish. A figure from a published
+  paper, even your own, may need the publisher's permission.
 - **Contact details** are in `src/content/contact/contact.md`.
 
-Adding a new topic, or changing the design or menus, takes more than a text edit. Ask Delphine first.
+To add a topic, agree it with Delphine first, then create a file in `src/content/research/` with a
+lowercase name and hyphens, such as `hydrogen-safety.md`:
+
+```md
+---
+title: "Hydrogen safety"
+blurb: "One sentence about the topic."
+order: 5
+---
+
+The full text about the topic ...
+```
+
+Changing the design or menus takes more than a text edit. Ask Delphine first.
 
 ## If you get a red cross
 

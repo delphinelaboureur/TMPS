@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "zod";
@@ -41,6 +42,16 @@ const people = defineCollection({
     }),
 });
 
+// Tags a publication may use in `areas`: every research topic (one per file in
+// src/content/research/, tag = filename) plus the publication types.
+const areaTags = [
+  ...readdirSync("./src/content/research")
+    .filter((file) => file.endsWith(".md"))
+    .map((file) => file.replace(/\.md$/, "")),
+  "review",
+  "letter",
+];
+
 // Publications — frontmatter only (any markdown body is optional notes).
 const publications = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/publications" }),
@@ -62,26 +73,13 @@ const publications = defineCollection({
     featured: z.boolean().default(false),
     openAccess: z.boolean().default(false),
     // Research tags — topic AREAS (drive the Research page) plus cross-cutting
-    // facets. One field; a paper may carry several. The vocabulary is mirrored
-    // in src/lib/content.ts — keep the two in sync when you edit it.
-    areas: z
-      .array(
-        z.enum([
-          "heat-exchangers-am",
-          "multiphase-heat-transfer",
-          "dispersion-research",
-          "ionic-propulsion",
-          "review",
-          "letter",
-        ]),
-      )
-      .default([]),
+    // facets. One field; a paper may carry several.
+    areas: z.array(z.enum(areaTags)).default([]),
   }),
 });
 
 // Research topics — drive the Research page + homepage cards. The filename
-// (slug) must match one of the `areas` enum values below, so a publication
-// can be tagged to the topic it belongs to.
+// (slug) is the tag publications use in `areas`. Lowercase with hyphens.
 const research = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/research" }),
   schema: ({ image }) =>

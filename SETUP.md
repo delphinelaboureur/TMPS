@@ -1,11 +1,15 @@
 # Setup & deployment
 
+> **The TMPS site is already set up and live** at https://delphinelaboureur.github.io/TMPS/.
+> To update its content, see **[CONTRIBUTING.md](./CONTRIBUTING.md)**. Use this file to run the site
+> on your computer, change the domain, turn on citation counts, or set up a new copy from scratch.
+
 Step-by-step to get your own copy live. Most of the *content* work is faster with Claude — see
 **[CLAUDE.md](./CLAUDE.md)**. This file covers the parts you do yourself (GitHub + domain + secrets).
 
 ## 0. Prerequisites
 
-- **Node 20+** and npm.
+- **Node 22.12 or newer** and npm.
 - A **GitHub account**.
 - (Optional) A **custom domain** and access to its DNS.
 - (Optional, for live citation counts) a **[SerpAPI](https://serpapi.com)** account (free tier is plenty).
@@ -24,8 +28,9 @@ npm run dev          # http://localhost:4321
 
 ## 2. Customize
 
-Edit `src/data/site.ts` first (lab name, PI, institution, contact, social, nav). Then replace the
-placeholder content in `src/content/` and the favicon in `public/`. The guided way is **Claude** —
+Edit `src/data/site.ts` first (lab name, PI, institution, nav) and
+`src/content/contact/contact.md` (address, email, social links). Then replace the placeholder content
+in the rest of `src/content/` and the favicon in `public/`. The guided way is **Claude** —
 open **[CLAUDE.md](./CLAUDE.md)** and follow it.
 
 Verify a clean build before deploying:
@@ -58,7 +63,7 @@ publishes on every push to your default branch.
 
 **Without a custom domain** (project page at `username.github.io/repo`):
 
-- Delete `public/CNAME`.
+- Delete `public/CNAME` if there is one.
 - In `astro.config.mjs` set `site: 'https://<you>.github.io'` and `base: '/<repo>'`.
 
 ## 5. Weekly citation counts (optional)
@@ -79,4 +84,5 @@ to your Scholar profile by title and writes `citations:`/`scholarUrl:` into each
 
 - **New papers / people / research topics / photos:** add Markdown files under `src/content/…`
   (Claude can do this).
-- **Anything you push to the default branch redeploys automatically.**
+- **Anything merged into the default branch redeploys automatically.** On the TMPS site, changes go
+  through a pull request that Delphine approves.

@@ -11,16 +11,10 @@ export async function getContact(): Promise<Contact> {
   return entry.data;
 }
 
-// Tag vocabulary (must match the `areas` enum in content.config.ts). A paper may
-// carry several — a research topic (one .md file per topic in
-// src/content/research/, slug = filename) plus a publication-type facet.
-export type AreaSlug =
-  | "heat-exchangers-am"
-  | "multiphase-heat-transfer"
-  | "dispersion-research"
-  | "ionic-propulsion"
-  | "review"
-  | "letter";
+// A publication tag: a research topic (one .md file per topic in
+// src/content/research/, slug = filename) or a publication type. Checked against
+// the files at build time by `areaTags` in content.config.ts.
+export type AreaSlug = string;
 
 const TYPE_LABELS: Record<"review" | "letter", string> = {
   review: "Review",

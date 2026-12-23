@@ -1,6 +1,6 @@
 ---
 title: "Dispersion of supersonic accidental-release-like high-speed jets in an atmospheric boundary layer: Implications for process safety and loss prevention"
-authors: ["Carlo Sanapo", "Sara G. Ruiz", "Pierre Graumer" , "Delphine Laboureur"]
+authors: ["Carlo Sanapo", "Sara G. Ruiz", "Pierre Graumer", "Delphine Laboureur"]
 year: 2026
 journal: "Process Safety and Environmental Protection"
 doi: "10.1016/j.psep.2026.108934"

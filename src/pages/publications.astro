@@ -16,7 +16,6 @@ const chip =
 
 const filters = [
   { key: "all", label: "All" },
-  { key: "mentee", label: "Mentee-led" },
   { key: "pi", label: "PI first/senior" },
   { key: "collaboration", label: "Collaboration" },
   { key: "openaccess", label: "Open access" },
@@ -136,7 +135,6 @@ const filters = [
 
     // role filter key -> the li dataset flag it tests ("all" tests nothing)
     const FLAG: Record<string, string> = {
-      mentee: "mentee",
       pi: "piSenior",
       collaboration: "collaboration",
       openaccess: "openaccess",

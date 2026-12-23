@@ -20,6 +20,23 @@ const groups = await getResearchGroups(4);
     title="Research"
     lead="Our mission is to improve global safety and sustainability by deepening our understanding of catastrophic events and pioneering innovations in thermal management. We work on fulfilling our mission through four main research topics"
   />
+  <div class="container-page py-12">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        groups.flatMap((group) => group.areas).map((area) => (
+          <a
+            href={`#${area.slug}`}
+            class="group rounded-xl border border-slate-200 p-6 transition-colors hover:border-primary-300 hover:bg-primary-50/40"
+          >
+            <h3 class="font-serif text-xl text-slate-900 group-hover:text-primary-700">
+              {area.label}
+            </h3>
+            <p class="mt-2 line-clamp-3 text-sm text-slate-600">{area.blurb}</p>
+          </a>
+        ))
+      }
+    </div>
+  </div>
   <div class="container-page space-y-16 py-12">
     {
       groups.map((group) => (

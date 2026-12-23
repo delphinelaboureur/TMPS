@@ -60,9 +60,9 @@ const groups = await getResearchGroups(4);
                     </a>
                   )}
                 </div>
-                <p class="mt-2 max-w-3xl text-slate-600">{area.blurb}</p>
+                <p class="mt-2 text-slate-600">{area.blurb}</p>
                 {area.Content && (
-                  <div class="prose-content mt-4 max-w-3xl space-y-4 text-slate-700">
+                  <div class="prose-content mt-4 space-y-4 text-slate-700">
                     <area.Content />
                   </div>
                 )}
@@ -80,7 +80,7 @@ const groups = await getResearchGroups(4);
                   </a>
                 )}
                 {area.gallery.length > 0 && (
-                  <div class="mt-6 grid max-w-3xl gap-6 sm:grid-cols-2">
+                  <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {area.gallery.map((item) => (
                       <figure>
                         <Image

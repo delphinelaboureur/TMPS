@@ -1,6 +1,7 @@
 ---
 title: "Characterization of heat exchangers in additive manufacturing"
 blurb: "Experimental characterization of heat exchangers produced by additive manufacturing, combining advanced diagnostics with performance and reliability assessment."
+url: "https://www.vki.ac.be/index.php/facilities-other-menu-148/high-speed-wind-tunnels?view=article&id=65:mach-2-supersonic-transonic-wind-tunnel-s-1&catid=49"
 order: 1
 ---
 

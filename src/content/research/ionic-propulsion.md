@@ -1,6 +1,7 @@
 ---
 title: "Ionic propulsion"
 blurb: "Developing ionic propulsion thrusters that produce thrust by ionising air with an intense electric field, within the EU project IPROP."
+url: "https://www.vki.ac.be/index.php/facilities-other-menu-148/safety-facilities?view=article&id=677:closed-loop-sealed-facility-myrte&catid=287"
 order: 4
 ---
 

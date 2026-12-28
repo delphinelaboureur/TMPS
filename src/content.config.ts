@@ -144,4 +144,18 @@ const contact = defineCollection({
     }),
 });
 
-export const collections = { people, publications, research, labLife, contact };
+// Alumni — a plain name/year/LinkedIn list (no headshot, no profile page),
+// grouped by group on the People page.
+const alumni = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/alumni" }),
+  schema: z.object({
+    name: z.string(),
+    group: z.enum(["PhD", "RM", "Staff"]),
+    // A single graduation year ("2024") or a year range ("2021-2025").
+    year: z.string(),
+    linkedin: z.url().optional(),
+    order: z.number().default(0),
+  }),
+});
+
+export const collections = { people, publications, research, labLife, contact, alumni };

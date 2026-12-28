@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import BaseLayout from "../components/BaseLayout.astro";
 import { site } from "../data/site";
+import researchOverview from "../assets/home/research-overview.png";
 import { getCollection } from "astro:content";
 import {
   getPublications,
@@ -51,6 +52,15 @@ const themes = topics.map((t) => ({
           {site.name}
         </h1>
         <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-600">{site.description}</p>
+        <div class="mx-auto mt-10 max-w-4xl">
+          <Image
+            src={researchOverview}
+            alt="Overview of the lab's research areas. Thermal Management: compact heat exchangers (air/air, air/oil, air/refrigerant, air/steam, additive manufacturing), two-phase heat transfer (condensation and evaporation in finned channels, vapor cycle systems), heat pipes under acceleration (effect of acceleration on heat-pipe performance, from 1 to 9 g), hydrogen (air/H2 similarity and shape optimisation of hydrogen heat exchangers), and electrohydrodynamics (ionic wind under varying humidity and atmospheric pressure). Process Safety: under-expanded jet dispersion (supersonic and hot 180°C jets, turbulent mixing, LES), dispersion after explosion (blast-driven flows, pressure measurements and flow visualisation), water curtains and sprays (two-phase flow characterisation for hazard mitigation), ignition, combustion and pool fires (physical phenomena governing auto-ignition temperature), and battery thermal runaway (emerging research line). Methods: IR thermography, liquid crystals, PIV, temperature rakes, ground-to-flight transposition, CFD, LS-PIV, Mie scattering, BOS, pressure and temperature measurements, two-phase measurements, LES."
+            widths={[600, 900, 1372]}
+            sizes="(min-width: 1024px) 896px, 90vw"
+            class="w-full rounded-xl shadow-sm"
+          />
+        </div>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
           <a
             href={withBase("/research")}

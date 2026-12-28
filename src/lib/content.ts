@@ -99,6 +99,26 @@ export async function getGroupedPeople() {
   })).filter((g) => g.people.length > 0);
 }
 
+// Display order of groups within the Alumni list (People page).
+const ALUMNI_GROUP_ORDER = ["PhD", "RM", "Staff"] as const;
+const ALUMNI_GROUP_LABELS: Record<(typeof ALUMNI_GROUP_ORDER)[number], string> = {
+  PhD: "PhD alumni",
+  RM: "Research Master alumni",
+  Staff: "Staff alumni",
+};
+
+/** Alumni grouped (PhD / RM / Staff) and ordered within each group. */
+export async function getAlumni() {
+  const entries = await getCollection("alumni");
+  return ALUMNI_GROUP_ORDER.map((group) => ({
+    group,
+    label: ALUMNI_GROUP_LABELS[group],
+    people: entries
+      .filter((p) => p.data.group === group)
+      .sort((a, b) => a.data.order - b.data.order),
+  })).filter((g) => g.people.length > 0);
+}
+
 /** Publications newest-first. */
 export async function getPublications() {
   const pubs = await getCollection("publications");

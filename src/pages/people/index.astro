@@ -2,9 +2,11 @@
 import BaseLayout from "../../components/BaseLayout.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import PersonGroup from "../../components/PersonGroup.astro";
-import { getGroupedPeople } from "../../lib/content";
+import AlumniList from "../../components/AlumniList.astro";
+import { getGroupedPeople, getAlumni } from "../../lib/content";
 
 const groups = await getGroupedPeople();
+const alumniGroups = await getAlumni();
 ---
 
 <BaseLayout
@@ -18,5 +20,17 @@ const groups = await getGroupedPeople();
   />
   <div class="container-page py-12">
     {groups.map((g) => <PersonGroup title={g.group} people={g.people} />)}
+    {
+      alumniGroups.length > 0 && (
+        <section>
+          <h2 class="mb-8 border-b border-slate-200 pb-2 font-serif text-2xl text-slate-900">
+            Alumni
+          </h2>
+          <div class="space-y-10">
+            {alumniGroups.map((g) => <AlumniList label={g.label} people={g.people} />)}
+          </div>
+        </section>
+      )
+    }
   </div>
 </BaseLayout>
